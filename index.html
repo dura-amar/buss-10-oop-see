@@ -1,1 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEE OOP Notes · Class 10</title>
+<meta name="description" content="Class 10 SEE notes: Data Structure and OOP using C++, with programs, solutions and practice.">
+<style>
+:root{--bg:#f7f8fc;--card:#fff;--ink:#1b2033;--mut:#646b85;--line:#e4e7f0;--acc:#4f46e5;--soft:#eef0ff;--code:#101426;--ok:#12805c;--bad:#c0362c;--warn:#fff6e0}
+:root[data-theme=dark]{--bg:#0d1020;--card:#151a2e;--ink:#e8eaf6;--mut:#9aa1bd;--line:#272d47;--acc:#8b85ff;--soft:#1e2342;--code:#080a16;--ok:#4cc99b;--bad:#ff8278;--warn:#2d2716}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+header b{margin-right:auto;white-space:nowrap}header input{width:min(280px,40vw)}
+input[type=search]{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 11px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1180px;margin:auto;padding:24px 16px}
+nav{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:2px}
+nav a{color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:9px;font-size:14.5px}
+nav a.on,nav a:hover{background:var(--soft);color:var(--acc)}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,38px);margin-bottom:22px;scroll-margin-top:76px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:.2em 0}h2{font-size:28px;margin:.1em 0 .6em}h3{margin:1.8em 0 .5em;font-size:20px}h4{margin:1.4em 0 .3em}
+.eyebrow{color:var(--acc);font-weight:700;margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.stats,.grid,.types{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.stats div{background:var(--soft);border-radius:12px;padding:12px;font-size:13px;color:var(--mut)}.stats b{display:block;font-size:22px;color:var(--ink)}
+.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:14px;color:inherit;text-decoration:none}.card:hover{border-color:var(--acc)}
+.card small,.card em{color:var(--mut);font-style:normal;font-size:13px}.bar{height:6px;background:var(--soft);border-radius:9px;margin-top:auto}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{border:1px solid var(--line);padding:8px 11px;text-align:left}th{background:var(--soft)}
+pre{margin:0;overflow-x:auto;font:13.5px/1.6 ui-monospace,Consolas,Menlo,monospace}
+section>pre,details div>pre{background:var(--code);color:#e4e7ff;padding:14px;border-radius:12px}
+.dia{background:var(--soft)!important;color:var(--ink)!important;padding:14px;border-radius:12px}
+figure{margin:14px 0;border-radius:13px;overflow:hidden;background:var(--code);color:#e4e7ff;border:1px solid var(--line)}
+figcaption{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2140;font-size:13px}
+figcaption button{background:transparent;color:#cdd2ff;border-color:#3b4270;font-size:12px;padding:2px 9px}
+figure>pre{padding:14px}.io{border-top:1px solid #2a3058;padding:9px 14px}.io b{font-size:11px;color:#8f97c9;text-transform:uppercase;letter-spacing:.08em}.io pre{color:#8ee6b8}
+summary pre{background:var(--code);color:#e4e7ff;padding:12px;border-radius:10px;margin-top:8px;font-weight:400}
+.kw{color:#c4a7ff}.st{color:#ffd58a}.cm{color:#7f88b5}.nu{color:#7fd6ff}.pp{color:#ff9db5}
+.tip,.fix{background:var(--soft);border-left:4px solid var(--acc);padding:11px 14px;border-radius:8px}.fix{background:var(--warn);border-color:#e0a21b}
+details{border:1px solid var(--line);border-radius:12px;margin:8px 0}summary{cursor:pointer;padding:11px 14px;font-weight:600}details>div{padding:4px 14px 14px}
+.mcq{border-bottom:1px solid var(--line);padding:6px 0 14px}.opt{display:block;width:100%;text-align:left;margin:5px 0}
+.opt.right{border-color:var(--ok);color:var(--ok);font-weight:700}.opt.wrong{border-color:var(--bad);color:var(--bad)}.note{font-size:13.5px;color:var(--mut)}
+.tree{text-align:center}.tree>b,.tree span{display:inline-block;background:var(--soft);border-radius:12px;padding:10px 16px}.tree div{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.done{display:block;margin-top:22px;font-weight:600}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em}
+#menu{display:none}.hide{display:none!important}
+@media(max-width:860px){.wrap{display:block}#menu{display:block}header b{font-size:14px}nav{display:none;position:fixed;top:58px;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px;z-index:4;max-height:75vh;overflow:auto}nav.open{display:flex}}
+@media print{header,nav,button{display:none}.wrap{display:block}section{border:0}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Menu">☰</button><b>SEE OOP Notes</b><input id="q" type="search" placeholder="Search topics" aria-label="Search topics"><button id="theme" aria-label="Toggle dark mode">◐</button></header>
+<div class="wrap"><nav><a href="#home">Overview</a><a href="#u1">1. Introduction to Data Structure</a><a href="#u2">2. OOP Concepts using C++</a><a href="#u3">3. Class and Objects</a><a href="#u4">4. Abstraction and Encapsulation</a><a href="#u5">5. Inheritance</a><a href="#u6">6. Polymorphism</a><a href="#solutions">Solutions</a><a href="#practice">Practice</a><a href="#paper">Model paper</a></nav><main><section id="home"><p class="eyebrow">Class 10 · Computer Engineering · SEE</p><h1>Data Structure &amp; OOP Concept using C++</h1>
+<p>Complete notes, working programs, solutions and practice in one page.</p>
+<div class="stats"><div><b>50</b>written marks</div><div><b>2 hrs</b>exam time</div><div><b>9 × 1</b>MCQ</div><div><b>5 × 5</b>short</div><div><b>2 × 8</b>long</div></div>
+<h3>Marks by unit (CDC specification grid)</h3><div class="grid"><a class="card" href="#u1"><small>Unit 1 · 20 hrs</small><b>Introduction to Data Structure</b><span class="bar"><i style="width:100%"></i></span><em>15 marks</em></a><a class="card" href="#u2"><small>Unit 2 · 10 hrs</small><b>OOP Concepts using C++</b><span class="bar"><i style="width:93%"></i></span><em>14 marks</em></a><a class="card" href="#u3"><small>Unit 3 · 7 hrs</small><b>Class and Objects</b><span class="bar"><i style="width:13%"></i></span><em>2 marks</em></a><a class="card" href="#u4"><small>Unit 4 · 7 hrs</small><b>Abstraction and Encapsulation</b><span class="bar"><i style="width:33%"></i></span><em>5 marks</em></a><a class="card" href="#u5"><small>Unit 5 · 10 hrs</small><b>Inheritance</b><span class="bar"><i style="width:47%"></i></span><em>7 marks</em></a><a class="card" href="#u6"><small>Unit 6 · 10 hrs</small><b>Polymorphism</b><span class="bar"><i style="width:47%"></i></span><em>7 marks</em></a></div>
+<p class="tip"><b>Study order:</b> Units 1 and 2 give 29 of 50 marks. Start there, then 5 and 6, then 4 and 3.</p></section><section id="u1"><p class="eyebrow">Unit 1 · 15 marks</p><h2>Introduction to Data Structure</h2><h3>What is a data structure?</h3><p>A <b>data structure</b> is a way of organising and storing data so that it can be accessed and modified efficiently.</p><h3>Advantages and need</h3><ul><li>Efficient storage and retrieval of data</li><li>Better performance of searching, sorting and updating</li><li>Better memory management (dynamic structures)</li><li>Code reuse and modularity</li><li>Data integrity and security</li><li>Models real-world relationships and simplifies problem solving</li></ul><h3>Basic terms</h3><div class="tw"><table><tr><th>Term</th><th>Meaning</th><th>Example</th></tr><tr><td>Data</td><td>Raw facts or values</td><td>25, "Ram"</td></tr><tr><td>Group item</td><td>Related data items grouped together</td><td>Address: street, city</td></tr><tr><td>Record</td><td>Collection of fields describing one entity</td><td>One student's row</td></tr><tr><td>Entity</td><td>Real-world object with attributes</td><td>Student, Book</td></tr><tr><td>Attribute / Field</td><td>One property of an entity</td><td>Roll number</td></tr><tr><td>File</td><td>Collection of records on storage</td><td>students.txt</td></tr></table></div><h3>Classification</h3><div class="tree"><b>Data Structure</b><div><span><b>Linear</b><br>Static: Array<br>Dynamic: Linked list, Stack, Queue</span><span><b>Non-linear</b><br>Tree<br>Graph</span></div></div><div class="tw"><table><tr><th>Linear</th><th>Non-linear</th></tr><tr><td>Elements arranged one after another</td><td>Elements arranged in hierarchy or network</td></tr><tr><td>Easy to traverse in one pass</td><td>Traversal is more complex</td></tr><tr><td>Array, linked list, stack, queue</td><td>Tree, graph</td></tr></table></div><div class="tw"><table><tr><th>Static</th><th>Dynamic</th></tr><tr><td>Fixed size</td><td>Size changes at run time</td></tr><tr><td>Memory allocated at compile time</td><td>Memory allocated at run time</td></tr><tr><td>Array</td><td>Linked list</td></tr></table></div><h3>Array</h3><p>A collection of elements of the <b>same data type</b> in one variable, accessed by index starting at 0. Types: one-dimensional, two-dimensional (matrix), multidimensional.</p><figure><figcaption><span>Array: traverse and sum</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
 
+int main() {
+    int a[5] = {10, 20, 30, 40, 50}, sum = 0;
+    for (int i = 0; i &lt; 5; i++)
+        sum += a[i];
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Sum = 150</pre></div></figure><h3>Linked list</h3><p>A collection of <b>nodes</b>. Each node has a data field and a pointer to the next node. The last node points to NULL.</p><pre class='dia'>[10|•]──▶[20|•]──▶[30|NULL]</pre><ul><li><b>Singly:</b> each node points to the next</li><li><b>Doubly:</b> points to previous and next</li><li><b>Circular:</b> last node points back to the first</li></ul><h3>Stack: LIFO (Last In, First Out)</h3><p>Insertion and deletion happen at one end, the <b>top</b>. <b>Push</b> inserts, <b>Pop</b> removes.</p><p>Uses: undo/redo, function calls, reversing a string, backtracking.</p><figure><figcaption><span>Stack using an array</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int s[5], top = -1;
+    s[++top] = 10;          // push
+    s[++top] = 20;          // push
+    s[++top] = 30;          // push
+    cout &lt;&lt; &quot;Popped: &quot; &lt;&lt; s[top--] &lt;&lt; endl;
+    cout &lt;&lt; &quot;Top now: &quot; &lt;&lt; s[top] &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Popped: 30
+Top now: 20</pre></div></figure><h3>Queue: FIFO (First In, First Out)</h3><p><b>Enqueue</b> inserts at the <b>rear</b>. <b>Dequeue</b> removes from the <b>front</b>.</p><p>Uses: printer queue, CPU scheduling, keyboard buffer.</p><figure><figcaption><span>Queue using an array</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int q[5], front = 0, rear = -1;
+    q[++rear] = 10;         // enqueue
+    q[++rear] = 20;         // enqueue
+    q[++rear] = 30;         // enqueue
+    cout &lt;&lt; &quot;Removed: &quot; &lt;&lt; q[front++] &lt;&lt; endl;
+    cout &lt;&lt; &quot;Front now: &quot; &lt;&lt; q[front] &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Removed: 10
+Front now: 20</pre></div></figure><div class="tw"><table><tr><th>Stack</th><th>Queue</th></tr><tr><td>LIFO</td><td>FIFO</td></tr><tr><td>One open end (top)</td><td>Two ends (front, rear)</td></tr><tr><td>Push, Pop</td><td>Enqueue, Dequeue</td></tr><tr><td>Pile of books</td><td>Line at a ticket counter</td></tr></table></div><h3>Trees</h3><p>A non-linear, hierarchical structure of nodes with one root and child nodes joined by edges. Types: Binary tree (at most 2 children), Binary Search Tree, AVL tree (self-balancing BST), B-Tree. Uses: file and website hierarchy, database indexing, compilers.</p><pre class='dia'>        A   ← root
+      /   \
+     B     C
+    / \
+   D   E   ← leaves</pre><h3>Graphs</h3><p>A set of vertices V and edges E, written <b>G = (V, E)</b>. Types: null, simple, multi, directed, non-directed. Uses: GPS routes, social networks, computer networks.</p><h3>Operations on data structures</h3><div class="tw"><table><tr><th>Operation</th><th>Meaning</th></tr><tr><td>Traversal</td><td>Visit every element once</td></tr><tr><td>Searching</td><td>Find the location of an element</td></tr><tr><td>Insertion</td><td>Add a new element</td></tr><tr><td>Deletion</td><td>Remove an element</td></tr><tr><td>Sorting</td><td>Arrange in ascending or descending order</td></tr><tr><td>Selection</td><td>Pick data that matches a condition</td></tr><tr><td>Update</td><td>Change an existing element</td></tr></table></div><figure><figcaption><span>Linear search and bubble sort</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[5] = {42, 7, 19, 3, 25}, key = 19;
+    for (int i = 0; i &lt; 5; i++)
+        if (a[i] == key)
+            cout &lt;&lt; key &lt;&lt; &quot; found at index &quot; &lt;&lt; i &lt;&lt; endl;
+    for (int i = 0; i &lt; 4; i++)
+        for (int j = 0; j &lt; 4 - i; j++)
+            if (a[j] &gt; a[j + 1]) {
+                int t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+    cout &lt;&lt; &quot;Sorted: &quot;;
+    for (int i = 0; i &lt; 5; i++)
+        cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>19 found at index 2
+Sorted: 3 7 19 25 42</pre></div></figure><p class="tip"><b>Exam tip:</b> This unit carries the most marks (15 of 50). Learn Stack vs Queue and Linear vs Non-linear by heart.</p><h3>Important short questions</h3><details><summary>Why is a data structure needed?</summary><div>To store and organise data efficiently, access it quickly, use memory well, protect data integrity, model real relationships and simplify problem solving.</div></details><details><summary>Differentiate between stack and queue.</summary><div>A stack is LIFO: push and pop happen at the top. A queue is FIFO: enqueue happens at the rear and dequeue at the front. Example: a pile of books and a ticket line.</div></details><details><summary>What is a linked list? List its types.</summary><div>A linear dynamic structure of nodes, each holding data and the address of the next node. Types: singly, doubly and circular.</div></details><details><summary>Define record, entity and attribute.</summary><div>An entity is a real-world object (student). An attribute is one property of it (name). A record is the collection of fields describing one entity.</div></details><label class="done"><input type="checkbox" data-u="1"> I have revised Unit 1</label></section><section id="u2"><p class="eyebrow">Unit 2 · 14 marks</p><h2>OOP Concepts using C++</h2><h3>Object-Oriented Programming</h3><p><b>OOP</b> is a programming paradigm that organises a program around <b>objects</b>, which hold both data and the functions that work on that data.</p><h3>Features of OOP</h3><div class="tw"><table><tr><th>Feature</th><th>One-line meaning</th></tr><tr><td>Class</td><td>Blueprint for creating objects</td></tr><tr><td>Object</td><td>Instance of a class</td></tr><tr><td>Encapsulation</td><td>Binding data and functions into one unit</td></tr><tr><td>Abstraction</td><td>Showing essential details, hiding the rest</td></tr><tr><td>Inheritance</td><td>A new class acquires the features of an existing class</td></tr><tr><td>Polymorphism</td><td>One name, many forms</td></tr></table></div><h3>Applications</h3><p>Game development, simulations, web frameworks, mobile apps, object-oriented databases, AI, e-commerce, embedded systems.</p><h3>Structured vs Object-Oriented Programming</h3><div class="tw"><table><tr><th>Basis</th><th>Structured</th><th>Object-oriented</th></tr><tr><td>Focus</td><td>Functions / steps</td><td>Objects and classes</td></tr><tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr><tr><td>Data</td><td>Separate from functions</td><td>Encapsulated in objects</td></tr><tr><td>Reuse</td><td>Functions</td><td>Inheritance, classes</td></tr><tr><td>Maintenance</td><td>Harder as program grows</td><td>Easier</td></tr><tr><td>Example</td><td>C, Pascal</td><td>C++, Java</td></tr></table></div><h3>Tokens</h3><p>A <b>token</b> is the smallest meaningful unit of a program.</p><div class="tw"><table><tr><th>Token</th><th>Examples</th></tr><tr><td>Keyword</td><td>int, class, return</td></tr><tr><td>Identifier</td><td>total, roll_no (starts with a letter or _)</td></tr><tr><td>Literal</td><td>42, 3.14, 'a', "Hi", true</td></tr><tr><td>Operator</td><td>+ - * / == != && ||</td></tr><tr><td>Punctuator</td><td>; , () {} [] :</td></tr><tr><td>Comment</td><td>// one line &nbsp; /* many lines */</td></tr></table></div><p class="fix"><b>Textbook check:</b> The book lists comments with the tokens. In standard C++, comments are removed by the compiler and are not tokens. In the exam, follow your teacher's list.</p><h3>Character set</h3><p>Alphabets (A–Z, a–z), digits (0–9), special symbols (+ - * / &lt; &gt; = &amp; etc.) and white spaces (space, tab, newline).</p><h3>Data types</h3><div class="tw"><table><tr><th>Group</th><th>Types</th></tr><tr><td>Primitive</td><td>int, short, long, float, double, char, bool</td></tr><tr><td>Derived</td><td>array, pointer, reference, function</td></tr><tr><td>User-defined</td><td>struct, class, enum</td></tr></table></div><h3>Format specifiers and manipulators</h3><div class="tw"><table><tr><th>printf</th><th>Used for</th><th>iostream</th><th>Used for</th></tr><tr><td>%d</td><td>integer</td><td>setw(n)</td><td>field width</td></tr><tr><td>%f</td><td>float</td><td>setfill(ch)</td><td>padding character</td></tr><tr><td>%c</td><td>character</td><td>setprecision(n)</td><td>digits shown</td></tr><tr><td>%s</td><td>string</td><td>fixed</td><td>digits after the point</td></tr><tr><td>%x / %o</td><td>hex / octal</td><td>left / right</td><td>alignment</td></tr></table></div><p class="fix"><b>Textbook check:</b> The book says <code>std::internal</code> centres text. It does not: it puts the padding between the sign (or base prefix) and the number.</p><h3>Input, output and program structure</h3><p><code>cout &lt;&lt;</code> (insertion operator) shows output. <code>cin &gt;&gt;</code> (extraction operator) reads input. Every program starts running from <code>main()</code>.</p><figure><figcaption><span>Basic program: input and output</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    cout &lt;&lt; &quot;Enter two numbers: &quot;;
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; a + b &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>5 7</pre></div><div class="io"><b>Output</b><pre>Enter two numbers: Sum = 12</pre></div></figure><h3>Control statements</h3><div class="tw"><table><tr><th>Type</th><th>Statements</th></tr><tr><td>Decision</td><td>if, if-else, else-if ladder, nested if, switch</td></tr><tr><td>Loop</td><td>for, while, do-while</td></tr><tr><td>Jump</td><td>break, continue, goto, return</td></tr></table></div><h4>if / else-if ladder</h4><figure><figcaption><span>Positive, negative or zero</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    if (n &gt; 0)
+        cout &lt;&lt; &quot;Positive&quot;;
+    else if (n &lt; 0)
+        cout &lt;&lt; &quot;Negative&quot;;
+    else
+        cout &lt;&lt; &quot;Zero&quot;;
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>-4</pre></div><div class="io"><b>Output</b><pre>Negative</pre></div></figure><h4>Nested if</h4><figure><figcaption><span>Largest of three numbers</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    if (a &gt;= b) {
+        if (a &gt;= c) cout &lt;&lt; &quot;Largest = &quot; &lt;&lt; a;
+        else        cout &lt;&lt; &quot;Largest = &quot; &lt;&lt; c;
+    } else {
+        if (b &gt;= c) cout &lt;&lt; &quot;Largest = &quot; &lt;&lt; b;
+        else        cout &lt;&lt; &quot;Largest = &quot; &lt;&lt; c;
+    }
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>12 45 30</pre></div><div class="io"><b>Output</b><pre>Largest = 45</pre></div></figure><h4>switch</h4><figure><figcaption><span>Vowel or consonant</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char ch;
+    cin &gt;&gt; ch;
+    switch (ch) {
+        case &#x27;a&#x27;: case &#x27;e&#x27;: case &#x27;i&#x27;: case &#x27;o&#x27;: case &#x27;u&#x27;:
+        case &#x27;A&#x27;: case &#x27;E&#x27;: case &#x27;I&#x27;: case &#x27;O&#x27;: case &#x27;U&#x27;:
+            cout &lt;&lt; &quot;Vowel&quot;;
+            break;
+        default:
+            cout &lt;&lt; &quot;Consonant&quot;;   // assumes a letter was entered
+    }
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>e</pre></div><div class="io"><b>Output</b><pre>Vowel</pre></div></figure><h4>for, while, do-while</h4><figure><figcaption><span>Three kinds of loop</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++)
+        cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+
+    int j = 2;
+    while (j &lt;= 10) {
+        cout &lt;&lt; j &lt;&lt; &quot; &quot;;
+        j += 2;
+    }
+    cout &lt;&lt; endl;
+
+    int k = 1, sum = 0;
+    do {
+        sum += k++;
+    } while (k &lt;= 10);
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; sum;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>1 2 3 4 5 
+2 4 6 8 10 
+Sum = 55</pre></div></figure><h4>Nested loop</h4><figure><figcaption><span>Star triangle</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 4; i++) {
+        for (int j = 1; j &lt;= i; j++)
+            cout &lt;&lt; &quot;*&quot;;
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>*
+**
+***
+****</pre></div></figure><h4>break and continue</h4><figure><figcaption><span>break and continue</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 10; i++) {
+        if (i == 3) continue;   // skip 3
+        if (i == 6) break;      // stop at 6
+        cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+    }
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>1 2 4 5</pre></div></figure><div class="tw"><table><tr><th>while</th><th>do-while</th></tr><tr><td>Condition checked first (pre-test)</td><td>Condition checked after the body (post-test)</td></tr><tr><td>May run zero times</td><td>Runs at least once</td></tr></table></div><h3>Important short questions</h3><details><summary>What is OOP? List its features.</summary><div>OOP organises programs around objects containing data and functions. Features: class, object, encapsulation, abstraction, inheritance and polymorphism.</div></details><details><summary>Write four differences between structured and object-oriented programming.</summary><div>Structured: focuses on functions, top-down, data is separate, harder to maintain. OOP: focuses on objects, bottom-up, data is encapsulated, easier to maintain.</div></details><details><summary>What is a token? Name its types.</summary><div>The smallest meaningful unit of a program: keywords, identifiers, literals, operators and punctuators (the book also lists comments).</div></details><details><summary>Differentiate between break and continue.</summary><div>break leaves the loop or switch completely. continue skips the rest of the current iteration and goes to the next one.</div></details><label class="done"><input type="checkbox" data-u="2"> I have revised Unit 2</label></section><section id="u3"><p class="eyebrow">Unit 3 · 2 marks</p><h2>Class and Objects</h2><h3>Class and object</h3><p>A <b>class</b> is a user-defined data type that holds data members and member functions. An <b>object</b> is an instance of a class.</p><div class="tw"><table><tr><th>Class</th><th>Object</th></tr><tr><td>Blueprint</td><td>Real instance of the blueprint</td></tr><tr><td>No memory for data until objects exist</td><td>Occupies memory</td></tr><tr><td>Declared with <code>class</code></td><td>Declared with the class name</td></tr></table></div><h3>Syntax</h3><pre><code>class ClassName {
+private:
+    // data members
+public:
+    // member functions
+};            // semicolon is required
+
+ClassName obj;          // create object
+obj.memberName;         // access with dot operator</code></pre><figure><figcaption><span>Class and objects</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Car {
+public:
+    string brand;
+    int year;
+    void show() {
+        cout &lt;&lt; brand &lt;&lt; &quot; &quot; &lt;&lt; year &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Car c1, c2;
+    c1.brand = &quot;Toyota&quot;;  c1.year = 2020;
+    c2.brand = &quot;Honda&quot;;   c2.year = 2022;
+    c1.show();
+    c2.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Toyota 2020
+Honda 2022</pre></div></figure><h3>Access specifiers</h3><div class="tw"><table><tr><th>Specifier</th><th>Same class</th><th>Derived class</th><th>Outside</th></tr><tr><td>public</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>protected</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>private</td><td>✓</td><td>✗</td><td>✗</td></tr></table></div><p>Members of a <code>class</code> are <b>private by default</b>.</p><figure><figcaption><span>public, private and protected</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Base {
+private:
+    int secret = 1;
+protected:
+    int family = 2;
+public:
+    int open = 3;
+    int getSecret() { return secret; }
+};
+
+class Child : public Base {
+public:
+    int getFamily() { return family; }   // allowed
+};
+
+int main() {
+    Child c;
+    cout &lt;&lt; c.open &lt;&lt; &quot; &quot; &lt;&lt; c.getFamily() &lt;&lt; &quot; &quot; &lt;&lt; c.getSecret();
+    // c.secret and c.family here would be errors
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>3 2 1</pre></div></figure><h3>Constructor</h3><p>A special member function with the <b>same name as the class</b> and <b>no return type</b>. It runs automatically when an object is created. Constructors can be overloaded.</p><div class="tw"><table><tr><th>Type</th><th>Takes</th><th>Form</th></tr><tr><td>Default</td><td>No arguments</td><td><code>Person()</code></td></tr><tr><td>Parameterised</td><td>Values</td><td><code>Person(string n, int a)</code></td></tr><tr><td>Copy</td><td>Object of same class</td><td><code>Person(const Person &amp;p)</code></td></tr></table></div><figure><figcaption><span>Default, parameterised and copy constructors</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Person {
+    string name;
+    int age;
+public:
+    Person() { name = &quot;Student&quot;; age = 15; }
+    Person(string n, int a) { name = n; age = a; }
+    Person(const Person &amp;p) { name = p.name; age = p.age; }
+    void show() { cout &lt;&lt; name &lt;&lt; &quot; &quot; &lt;&lt; age &lt;&lt; endl; }
+};
+
+int main() {
+    Person p1;
+    Person p2(&quot;Sita&quot;, 16);
+    Person p3(p2);
+    p1.show();
+    p2.show();
+    p3.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Student 15
+Sita 16
+Sita 16</pre></div></figure><h3>Destructor</h3><p>Has the class name with <code>~</code>. No arguments, no return type, only one per class. Runs automatically when an object is destroyed.</p><figure><figcaption><span>Constructor and destructor</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Demo {
+public:
+    Demo()  { cout &lt;&lt; &quot;Constructor called&quot; &lt;&lt; endl; }
+    ~Demo() { cout &lt;&lt; &quot;Destructor called&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    Demo d;
+    cout &lt;&lt; &quot;Inside main&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Constructor called
+Inside main
+Destructor called</pre></div></figure><div class="tw"><table><tr><th>Constructor</th><th>Destructor</th></tr><tr><td>Initialises an object</td><td>Cleans up an object</td></tr><tr><td><code>Name()</code></td><td><code>~Name()</code></td></tr><tr><td>Can take arguments and be overloaded</td><td>No arguments, cannot be overloaded</td></tr><tr><td>Called at creation</td><td>Called at destruction</td></tr></table></div><h3>Important short questions</h3><details><summary>Differentiate between a class and a structure in C++.</summary><div>Members of a class are private by default; members of a struct are public by default. Both can hold data and functions.</div></details><details><summary>What is a constructor? Write its features.</summary><div>A member function that initialises objects. It has the class name, no return type, is called automatically and can be overloaded.</div></details><details><summary>What is a destructor? When is it called?</summary><div>A function named ~ClassName with no arguments or return type. It is called automatically when an object goes out of scope or is deleted.</div></details><details><summary>How do you access members of a class?</summary><div>Through an object with the dot operator (obj.show()), or through a pointer with the arrow operator (ptr-&gt;show()). Only accessible members can be used.</div></details><label class="done"><input type="checkbox" data-u="3"> I have revised Unit 3</label></section><section id="u4"><p class="eyebrow">Unit 4 · 5 marks</p><h2>Abstraction and Encapsulation</h2><h3>Abstraction</h3><p><b>Abstraction</b> means showing only essential information and hiding the details.</p><ul><li><b>Data abstraction:</b> shows only the required data</li><li><b>Control abstraction:</b> hides how something is implemented</li></ul><p><b>Advantages:</b> less complexity, modularity, easier maintenance, reuse, better security, teamwork.</p><p>Achieved with <b>classes + access specifiers</b> and with <b>header files</b> (you use <code>pow()</code> from <code>&lt;cmath&gt;</code> without knowing its algorithm).</p><figure><figcaption><span>Abstraction using a class</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Addition {
+    int a, b;
+public:
+    void set(int x, int y) { a = x; b = y; }
+    int sum() { return a + b; }
+};
+
+int main() {
+    Addition obj;
+    obj.set(10, 20);
+    cout &lt;&lt; &quot;Sum: &quot; &lt;&lt; obj.sum();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Sum: 30</pre></div></figure><figure><figcaption><span>Abstraction using a header file</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;cmath&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Square root: &quot; &lt;&lt; sqrt(81.0) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Power: &quot; &lt;&lt; pow(2.0, 5) &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Square root: 9
+Power: 32</pre></div></figure><h3>Encapsulation</h3><p><b>Encapsulation</b> is bundling data and the functions that work on it into a single unit (class), and controlling access to the data.</p><p><b>Advantages:</b> data protection, validation through setters, easy maintenance, reusable classes, hidden internal details.</p><figure><figcaption><span>Encapsulation with getter and setter</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Student {
+private:
+    int marks = 0;
+public:
+    void setMarks(int m) {
+        if (m &gt;= 0 &amp;&amp; m &lt;= 100)
+            marks = m;
+        else
+            cout &lt;&lt; &quot;Invalid marks&quot; &lt;&lt; endl;
+    }
+    int getMarks() { return marks; }
+};
+
+int main() {
+    Student s;
+    s.setMarks(85);
+    s.setMarks(150);
+    cout &lt;&lt; &quot;Marks = &quot; &lt;&lt; s.getMarks();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Invalid marks
+Marks = 85</pre></div></figure><div class="tw"><table><tr><th>Abstraction</th><th>Encapsulation</th></tr><tr><td>Hides complexity</td><td>Protects data</td></tr><tr><td>Focus on <i>what</i> an object does</td><td>Focus on keeping data and methods together</td></tr><tr><td>Design level</td><td>Implementation level</td></tr><tr><td>Classes, header files, abstract classes</td><td>private members with getters and setters</td></tr></table></div><h3>Important short questions</h3><details><summary>What is abstraction? Name its two types.</summary><div>Showing essential information and hiding details. Types: data abstraction and control abstraction.</div></details><details><summary>How do header files provide abstraction?</summary><div>They let us use functions such as pow() or sqrt() without knowing how they are implemented.</div></details><details><summary>Explain the role of getter and setter methods.</summary><div>They give controlled access to private data. A getter returns a value; a setter changes it, usually after checking that it is valid.</div></details><label class="done"><input type="checkbox" data-u="4"> I have revised Unit 4</label></section><section id="u5"><p class="eyebrow">Unit 5 · 7 marks</p><h2>Inheritance</h2><h3>What is inheritance?</h3><p>A class acquiring the properties and functions of another class. The existing class is the <b>base (parent/super)</b> class; the new one is the <b>derived (child/sub)</b> class.</p><p><b>Advantages:</b> code reuse, easy maintenance, extensibility, supports polymorphism, models hierarchy, saves time.</p><pre><code>class Derived : access_mode Base {
+    // body
+};</code></pre><div class="tw"><table><tr><th>Base member</th><th>public inheritance</th><th>protected inheritance</th><th>private inheritance</th></tr><tr><td>public</td><td>public</td><td>protected</td><td>private</td></tr><tr><td>protected</td><td>protected</td><td>protected</td><td>private</td></tr><tr><td>private</td><td>not accessible</td><td>not accessible</td><td>not accessible</td></tr></table></div><h3>Types of inheritance</h3><div class="types"><pre class="dia">Single
+ A
+ │
+ B</pre><pre class="dia">Multilevel
+ A
+ │
+ B
+ │
+ C</pre><pre class="dia">Multiple
+ A   B
+  \ /
+   C</pre><pre class="dia">Hierarchical
+   A
+ / | \
+B  C  D</pre><pre class="dia">Hybrid
+   A
+  / \
+ B   C
+  \ /
+   D</pre></div><p class="fix"><b>Textbook check:</b> Page 99 of the book titles the third type “Multiple Inheritance”. It is <b>Multilevel</b> inheritance.</p><h4>1. Single</h4><figure><figcaption><span>Single inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void showA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B : public A {
+public:
+    void showB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    B obj;
+    obj.showA();
+    obj.showB();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class B</pre></div></figure><h4>2. Multilevel</h4><figure><figcaption><span>Multilevel inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void showA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B : public A {
+public:
+    void showB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+class C : public B {
+public:
+    void showC() { cout &lt;&lt; &quot;Class C&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    C obj;
+    obj.showA();
+    obj.showB();
+    obj.showC();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class B
+Class C</pre></div></figure><h4>3. Multiple</h4><figure><figcaption><span>Multiple inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void showA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B {
+public:
+    void showB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+class C : public A, public B {
+public:
+    void showC() { cout &lt;&lt; &quot;Class C&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    C obj;
+    obj.showA();
+    obj.showB();
+    obj.showC();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class B
+Class C</pre></div></figure><h4>4. Hierarchical</h4><figure><figcaption><span>Hierarchical inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void showA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B : public A {
+public:
+    void showB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+class C : public A {
+public:
+    void showC() { cout &lt;&lt; &quot;Class C&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    B b;
+    C c;
+    b.showA();
+    b.showB();
+    c.showA();
+    c.showC();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class B
+Class A
+Class C</pre></div></figure><h4>5. Hybrid</h4><figure><figcaption><span>Hybrid inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void displayA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B : public A {
+public:
+    void displayB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+class C : public A {
+public:
+    void displayC() { cout &lt;&lt; &quot;Class C&quot; &lt;&lt; endl; }
+};
+
+class D : public B, public C {
+public:
+    void displayD() { cout &lt;&lt; &quot;Class D&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    D d;
+    d.B::displayA();
+    d.C::displayA();
+    d.displayB();
+    d.displayC();
+    d.displayD();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class A
+Class B
+Class C
+Class D</pre></div></figure><p class='tip'><b>Ambiguity:</b> in the hybrid program, D gets two copies of A. Call it with <code>d.B::displayA()</code>, or declare <code>class B : virtual public A</code> and <code>class C : virtual public A</code> so there is only one copy.</p><h3>Important short questions</h3><details><summary>What is inheritance? Define base and derived class.</summary><div>Inheritance lets a class acquire members of another. The class inherited from is the base class; the class that inherits is the derived class. In class Dog : public Animal, Animal is the base.</div></details><details><summary>List the types of inheritance.</summary><div>Single, multilevel, multiple, hierarchical and hybrid.</div></details><details><summary>Differentiate between public and private inheritance.</summary><div>In public inheritance, public members stay public and protected stay protected. In private inheritance, both become private in the derived class.</div></details><details><summary>Write any four advantages of inheritance.</summary><div>Code reuse, easier maintenance, extensibility and less development time.</div></details><label class="done"><input type="checkbox" data-u="5"> I have revised Unit 5</label></section><section id="u6"><p class="eyebrow">Unit 6 · 7 marks</p><h2>Polymorphism</h2><h3>What is polymorphism?</h3><p>From Greek <i>poly</i> (many) and <i>morph</i> (forms): one function or operator behaves in different ways.</p><p><b>Advantages:</b> code reuse, flexibility, readability, extensibility, easier maintenance.</p><div class="tw"><table><tr><th>Compile-time (static / early binding)</th><th>Run-time (dynamic / late binding)</th></tr><tr><td>Decided by the compiler</td><td>Decided while the program runs</td></tr><tr><td>Function and operator overloading</td><td>Function overriding with virtual functions</td></tr><tr><td>Faster</td><td>More flexible</td></tr></table></div><h3>Function overloading</h3><p>Same function name, <b>different number or type of parameters</b>. A different return type alone is not enough.</p><figure><figcaption><span>Function overloading</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Area {
+public:
+    int area(int s)           { return s * s; }          // square
+    int area(int l, int b)    { return l * b; }          // rectangle
+    double area(double r)     { return 3.14 * r * r; }   // circle
+};
+
+int main() {
+    Area a;
+    cout &lt;&lt; a.area(4) &lt;&lt; endl;
+    cout &lt;&lt; a.area(5, 3) &lt;&lt; endl;
+    cout &lt;&lt; a.area(2.0) &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>16
+15
+12.56</pre></div></figure><h3>Operator overloading</h3><p>Giving an existing operator a new meaning for a user-defined type.</p><pre><code>ReturnType operator symbol (arguments) { }</code></pre><ul><li>Only existing operators can be overloaded</li><li>At least one operand must be of a user-defined type</li><li>As member functions: unary takes no argument, binary takes one</li><li>As friend functions: unary takes one argument, binary takes two</li><li>Cannot be overloaded: <code>::</code> &nbsp; <code>.</code> &nbsp; <code>.*</code> &nbsp; <code>?:</code> &nbsp; <code>sizeof</code></li></ul><p class="fix"><b>Textbook check:</b> The book says a friend binary operator takes no argument (it takes two) and lists the comma as not overloadable (it can be; the member selector <code>.</code> cannot).</p><h4>Unary operator</h4><figure><figcaption><span>Overloading ++ and --</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Counter {
+    int n;
+public:
+    Counter(int x) { n = x; }
+    void operator++() { ++n; }
+    void operator--() { --n; }
+    void show() { cout &lt;&lt; n &lt;&lt; endl; }
+};
+
+int main() {
+    Counter c(5);
+    ++c;  c.show();
+    --c;  c.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>6
+5</pre></div></figure><h4>Binary operator</h4><figure><figcaption><span>Overloading + and -</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Number {
+    int v;
+public:
+    Number(int x = 0) { v = x; }
+    Number operator+(const Number &amp;o) { return Number(v + o.v); }
+    Number operator-(const Number &amp;o) { return Number(v - o.v); }
+    void show() { cout &lt;&lt; v &lt;&lt; endl; }
+};
+
+int main() {
+    Number a(10), b(4);
+    (a + b).show();
+    (a - b).show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>14
+6</pre></div></figure><h3>Function overriding</h3><p>A derived class redefines a base class function with the <b>same name and parameters</b>.</p><figure><figcaption><span>Function overriding</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Base {
+public:
+    void show() { cout &lt;&lt; &quot;Base&quot; &lt;&lt; endl; }
+};
+class Derived : public Base {
+public:
+    void show() { cout &lt;&lt; &quot;Derived&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    Base b;
+    Derived d;
+    b.show();
+    d.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Base
+Derived</pre></div></figure><h3>Virtual function</h3><p>A base class function declared with <code>virtual</code>. Called through a base pointer or reference, the derived version runs.</p><figure><figcaption><span>Virtual function</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Base {
+public:
+    virtual void show() { cout &lt;&lt; &quot;Base&quot;; }
+};
+class Derived : public Base {
+public:
+    void show() { cout &lt;&lt; &quot;Derived&quot;; }
+};
+
+int main() {
+    Derived d;
+    Base *p = &amp;d;
+    p-&gt;show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Derived</pre></div></figure><ul><li>Cannot be static</li><li>Same prototype in base and derived class</li><li>If not overridden, the base version is used</li><li>Destructors can be virtual; constructors cannot</li></ul><h3>Abstract class and pure virtual function</h3><p>A <b>pure virtual function</b> is written <code>virtual void f() = 0;</code>. A class with at least one is an <b>abstract class</b> and cannot have objects.</p><figure><figcaption><span>Abstract class</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {
+public:
+    virtual void draw() = 0;      // pure virtual
+};
+class Circle : public Shape {
+public:
+    void draw() { cout &lt;&lt; &quot;Drawing circle&quot; &lt;&lt; endl; }
+};
+class Square : public Shape {
+public:
+    void draw() { cout &lt;&lt; &quot;Drawing square&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    Circle c;
+    Square s;
+    Shape *list[2] = {&amp;c, &amp;s};
+    for (int i = 0; i &lt; 2; i++)
+        list[i]-&gt;draw();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Drawing circle
+Drawing square</pre></div></figure><div class="tw"><table><tr><th>Overloading</th><th>Overriding</th></tr><tr><td>Same name, different parameters</td><td>Same name, same parameters</td></tr><tr><td>Usually in one class</td><td>In base and derived class</td></tr><tr><td>Compile-time</td><td>Run-time when virtual</td></tr><tr><td>Inheritance not needed</td><td>Inheritance required</td></tr></table></div><h3>Important short questions</h3><details><summary>Differentiate between compile-time and run-time polymorphism.</summary><div>Compile-time is resolved by the compiler (function and operator overloading). Run-time is resolved during execution (overriding with virtual functions).</div></details><details><summary>What is a virtual function?</summary><div>A base class function declared with virtual and overridden in a derived class, so that a base pointer calls the derived version.</div></details><details><summary>What is early binding and late binding?</summary><div>Early binding links a function call at compile time. Late binding decides the function at run time.</div></details><details><summary>Why can&#x27;t constructors be virtual?</summary><div>A virtual call needs an existing object of a known type, but the constructor is what creates that object.</div></details><label class="done"><input type="checkbox" data-u="6"> I have revised Unit 6</label></section><section id="solutions"><h2>Solutions</h2><h3>MCQs with answers</h3><p>Tap an option to check it. Score: <b id="score">0 / 0</b></p><details><summary>Unit 1: textbook MCQs (9)</summary><div><div class="mcq"><p><b>1.</b> What is the primary goal of a data structure?</p><button class="opt" data-ok="1">a. To manage data efficiently</button><button class="opt" data-ok="0">b. To write clean code</button><button class="opt" data-ok="0">c. To debug programs</button><button class="opt" data-ok="0">d. To use less memory</button></div><div class="mcq"><p><b>2.</b> Which data structure uses LIFO?</p><button class="opt" data-ok="0">a. Queue</button><button class="opt" data-ok="1">b. Stack</button><button class="opt" data-ok="0">c. Array</button><button class="opt" data-ok="0">d. Linked list</button></div><div class="mcq"><p><b>3.</b> In a queue, elements are added at the __ and removed from the __.</p><button class="opt" data-ok="0">a. Front, rear</button><button class="opt" data-ok="1">b. Rear, front</button><button class="opt" data-ok="0">c. Front, middle</button><button class="opt" data-ok="0">d. Rear, middle</button></div><div class="mcq"><p><b>4.</b> Which is a non-linear data structure?</p><button class="opt" data-ok="0">a. Stack</button><button class="opt" data-ok="0">b. Queue</button><button class="opt" data-ok="1">c. Graph</button><button class="opt" data-ok="0">d. Array</button></div><div class="mcq"><p><b>5.</b> Processing each element of a data structure is called</p><button class="opt" data-ok="0">a. Sorting</button><button class="opt" data-ok="0">b. Searching</button><button class="opt" data-ok="1">c. Traversal</button><button class="opt" data-ok="0">d. Merging</button></div><div class="mcq"><p><b>6.</b> A graph is a collection of</p><button class="opt" data-ok="1">a. Nodes and edges</button><button class="opt" data-ok="0">b. Vertices and arrays</button><button class="opt" data-ok="0">c. Trees and cycles</button><button class="opt" data-ok="0">d. Linked lists and arrays</button></div><div class="mcq"><p><b>7.</b> What is a file in data structures?</p><button class="opt" data-ok="1">a. A collection of related data</button><button class="opt" data-ok="0">b. A storage location</button><button class="opt" data-ok="0">c. A data type</button><button class="opt" data-ok="0">d. A mathematical function</button></div><div class="mcq"><p><b>8.</b> Which uses FIFO?</p><button class="opt" data-ok="0">a. Stack</button><button class="opt" data-ok="1">b. Queue</button><button class="opt" data-ok="0">c. Tree</button><button class="opt" data-ok="0">d. Linked list</button></div><div class="mcq"><p><b>9.</b> An array is</p><button class="opt" data-ok="0">a. Dynamic in size</button><button class="opt" data-ok="1">b. Fixed in size</button><button class="opt" data-ok="0">c. Always sorted</button><button class="opt" data-ok="0">d. A graph</button></div></div></details><details><summary>Unit 2: textbook MCQs (10)</summary><div><div class="mcq"><p><b>1.</b> Which paradigm emphasizes the use of functions?</p><button class="opt" data-ok="0">a. Object-oriented</button><button class="opt" data-ok="0">b. Declarative</button><button class="opt" data-ok="1">c. Functional</button><button class="opt" data-ok="0">d. Event-driven</button></div><div class="mcq"><p><b>2.</b> Which paradigm is based on a state machine (book prints “static machine”)?</p><button class="opt" data-ok="0">a. Object-oriented</button><button class="opt" data-ok="0">b. Declarative</button><button class="opt" data-ok="0">c. Functional</button><button class="opt" data-ok="1">d. Procedural</button><p class="note" hidden>The wording in the book is unclear. Confirm with your teacher.</p></div><div class="mcq"><p><b>3.</b> The ability of an object to expose its data and behaviour to other objects is called</p><button class="opt" data-ok="0">a. Object</button><button class="opt" data-ok="0">b. Class</button><button class="opt" data-ok="0">c. Encapsulation</button><button class="opt" data-ok="1">d. Abstraction</button><p class="note" hidden>Poorly worded in the book. Abstraction (exposing essentials) fits best.</p></div><div class="mcq"><p><b>4.</b> The ability of an object to protect its data and behaviour is called</p><button class="opt" data-ok="0">a. Object</button><button class="opt" data-ok="1">b. Encapsulation</button><button class="opt" data-ok="0">c. Polymorphism</button><button class="opt" data-ok="0">d. Abstraction</button></div><div class="mcq"><p><b>5.</b> The ability to take many forms is called</p><button class="opt" data-ok="0">a. Object</button><button class="opt" data-ok="0">b. Class</button><button class="opt" data-ok="1">c. Polymorphism</button><button class="opt" data-ok="0">d. Inheritance</button></div><div class="mcq"><p><b>6.</b> Instructions executed in order describes which paradigm?</p><button class="opt" data-ok="0">a. Object-oriented</button><button class="opt" data-ok="0">b. Declarative</button><button class="opt" data-ok="0">c. Functional</button><button class="opt" data-ok="1">d. Procedural</button></div><div class="mcq"><p><b>7.</b> What is polymorphism?</p><button class="opt" data-ok="0">a. Exposing properties to other objects</button><button class="opt" data-ok="1">b. Ability of an object to take many forms</button><button class="opt" data-ok="0">c. A unit of syntax</button><button class="opt" data-ok="0">d. A variable</button></div><div class="mcq"><p><b>8.</b> What is a token?</p><button class="opt" data-ok="1">a. A sequence of characters forming one unit of syntax</button><button class="opt" data-ok="0">b. A variable holding a value</button><button class="opt" data-ok="0">c. A construct that encapsulates data</button><button class="opt" data-ok="0">d. A keyword only</button></div><div class="mcq"><p><b>9.</b> Which type represents whole numbers?</p><button class="opt" data-ok="0">a. Float</button><button class="opt" data-ok="0">b. Double</button><button class="opt" data-ok="1">c. Integer</button><button class="opt" data-ok="0">d. Character</button></div><div class="mcq"><p><b>10.</b> Which type represents true or false?</p><button class="opt" data-ok="0">a. Float</button><button class="opt" data-ok="0">b. Double</button><button class="opt" data-ok="0">c. Integer</button><button class="opt" data-ok="1">d. Boolean</button></div></div></details><details><summary>Unit 3: textbook MCQs (16)</summary><div><div class="mcq"><p><b>1.</b> What is the basic unit of OOP?</p><button class="opt" data-ok="1">a. Object</button><button class="opt" data-ok="0">b. Class</button><button class="opt" data-ok="0">c. Function</button><button class="opt" data-ok="0">d. Variable</button><p class="note" hidden>Object is the usual answer; class is its blueprint.</p></div><div class="mcq"><p><b>2.</b> What is an access specifier?</p><button class="opt" data-ok="1">a. Keyword defining visibility of members</button><button class="opt" data-ok="0">b. Keyword for loops</button><button class="opt" data-ok="0">c. Keyword for data types</button><button class="opt" data-ok="0">d. Keyword for conditions</button></div><div class="mcq"><p><b>3.</b> Which makes members accessible only within the class?</p><button class="opt" data-ok="0">a. public</button><button class="opt" data-ok="1">b. private</button><button class="opt" data-ok="0">c. protected</button><button class="opt" data-ok="0">d. none</button></div><div class="mcq"><p><b>4.</b> Which allows the class and its derived classes?</p><button class="opt" data-ok="0">a. public</button><button class="opt" data-ok="0">b. private</button><button class="opt" data-ok="1">c. protected</button><button class="opt" data-ok="0">d. none</button></div><div class="mcq"><p><b>5.</b> Which keyword declares a class?</p><button class="opt" data-ok="1">a. class</button><button class="opt" data-ok="0">b. define</button><button class="opt" data-ok="0">c. type</button><button class="opt" data-ok="0">d. category</button></div><div class="mcq"><p><b>6.</b> Which keyword declares an object?</p><button class="opt" data-ok="0">a. class</button><button class="opt" data-ok="0">b. define</button><button class="opt" data-ok="0">c. type</button><button class="opt" data-ok="1">d. None of these</button></div><div class="mcq"><p><b>7.</b> Which operator accesses members of an object?</p><button class="opt" data-ok="1">a. Dot (.)</button><button class="opt" data-ok="0">b. Arrow (-&gt;)</button><button class="opt" data-ok="0">c. Double colon (::)</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>8.</b> What initialises an object?</p><button class="opt" data-ok="1">a. Constructor</button><button class="opt" data-ok="0">b. Destructor</button><button class="opt" data-ok="0">c. Virtual method</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>9.</b> What frees the memory of an object?</p><button class="opt" data-ok="0">a. Constructor</button><button class="opt" data-ok="1">b. Destructor</button><button class="opt" data-ok="0">c. Virtual method</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>10.</b> Which constructor takes no arguments?</p><button class="opt" data-ok="0">a. Parameterised</button><button class="opt" data-ok="1">b. Default</button><button class="opt" data-ok="0">c. Copy</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>11.</b> Which constructor takes arguments?</p><button class="opt" data-ok="1">a. Parameterised</button><button class="opt" data-ok="0">b. Default</button><button class="opt" data-ok="0">c. Copy</button><button class="opt" data-ok="0">d. None</button><p class="note" hidden>A copy constructor also takes one; parameterised is expected.</p></div><div class="mcq"><p><b>12.</b> Which constructor creates a copy of an object?</p><button class="opt" data-ok="0">a. Parameterised</button><button class="opt" data-ok="0">b. Default</button><button class="opt" data-ok="1">c. Copy</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>13.</b> Which operator creates a dynamic object?</p><button class="opt" data-ok="1">a. new</button><button class="opt" data-ok="0">b. delete</button><button class="opt" data-ok="0">c. Both</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>14.</b> Which operator frees a dynamic object?</p><button class="opt" data-ok="0">a. new</button><button class="opt" data-ok="1">b. delete</button><button class="opt" data-ok="0">c. Both</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>15.</b> Which is called automatically when an object is destroyed?</p><button class="opt" data-ok="0">a. Constructor</button><button class="opt" data-ok="1">b. Destructor</button><button class="opt" data-ok="0">c. Virtual method</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>16.</b> Which is called automatically when an object is created?</p><button class="opt" data-ok="1">a. Constructor</button><button class="opt" data-ok="0">b. Destructor</button><button class="opt" data-ok="0">c. Virtual method</button><button class="opt" data-ok="0">d. None</button></div></div></details><details><summary>Unit 4: textbook MCQs (10)</summary><div><div class="mcq"><p><b>1.</b> What is abstraction?</p><button class="opt" data-ok="1">a. Hiding data and showing only necessary details</button><button class="opt" data-ok="0">b. Hiding both data and implementation</button><button class="opt" data-ok="0">c. Showing all details</button><button class="opt" data-ok="0">d. Making all data public</button></div><div class="mcq"><p><b>2.</b> Which is NOT a type of abstraction?</p><button class="opt" data-ok="0">a. Data abstraction</button><button class="opt" data-ok="0">b. Control abstraction</button><button class="opt" data-ok="1">c. Functional abstraction</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>3.</b> Which access specifiers help achieve abstraction?</p><button class="opt" data-ok="0">a. public</button><button class="opt" data-ok="0">b. private</button><button class="opt" data-ok="1">c. Both public and private</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>4.</b> Main purpose of encapsulation?</p><button class="opt" data-ok="1">a. Hide implementation and protect data</button><button class="opt" data-ok="0">b. Increase speed</button><button class="opt" data-ok="0">c. Make data public</button><button class="opt" data-ok="0">d. Allow global access</button></div><div class="mcq"><p><b>5.</b> Which keyword defines private members?</p><button class="opt" data-ok="0">a. protected</button><button class="opt" data-ok="1">b. private</button><button class="opt" data-ok="0">c. public</button><button class="opt" data-ok="0">d. static</button></div><div class="mcq"><p><b>6.</b> How is encapsulation achieved?</p><button class="opt" data-ok="1">a. Getter and setter methods</button><button class="opt" data-ok="0">b. Friend functions</button><button class="opt" data-ok="0">c. Only public variables</button><button class="opt" data-ok="0">d. Global variables</button></div><div class="mcq"><p><b>7.</b> Which &lt;cmath&gt; function calculates power?</p><button class="opt" data-ok="0">a. Power()</button><button class="opt" data-ok="0">b. sqrt()</button><button class="opt" data-ok="1">c. pow()</button><button class="opt" data-ok="0">d. exp()</button></div><div class="mcq"><p><b>8.</b> Which is NOT an advantage of encapsulation?</p><button class="opt" data-ok="0">a. Data security</button><button class="opt" data-ok="0">b. Reduces complexity</button><button class="opt" data-ok="1">c. Increases redundancy</button><button class="opt" data-ok="0">d. Improves maintainability</button></div><div class="mcq"><p><b>9.</b> Which statement about abstraction is TRUE?</p><button class="opt" data-ok="1">a. It uses classes and access specifiers</button><button class="opt" data-ok="0">b. It does not improve reuse</button><button class="opt" data-ok="0">c. It exposes all data</button><button class="opt" data-ok="0">d. It is useless in large projects</button></div><div class="mcq"><p><b>10.</b> Encapsulation is also known as</p><button class="opt" data-ok="1">a. Information hiding</button><button class="opt" data-ok="0">b. Data overloading</button><button class="opt" data-ok="0">c. Function overloading</button><button class="opt" data-ok="0">d. Inheritance</button></div></div></details><details><summary>Unit 5: textbook MCQs (10)</summary><div><div class="mcq"><p><b>1.</b> What is a base class?</p><button class="opt" data-ok="0">a. A class that inherits another</button><button class="opt" data-ok="1">b. A class inherited by another</button><button class="opt" data-ok="0">c. A function in a class</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>2.</b> Which inheritance has multiple base classes?</p><button class="opt" data-ok="0">a. Single</button><button class="opt" data-ok="0">b. Multilevel</button><button class="opt" data-ok="1">c. Multiple</button><button class="opt" data-ok="0">d. Hybrid</button></div><div class="mcq"><p><b>3.</b> Which keyword defines inheritance in C++?</p><button class="opt" data-ok="0">a. class</button><button class="opt" data-ok="0">b. inherit</button><button class="opt" data-ok="0">c. extends</button><button class="opt" data-ok="1">d. None of these</button><p class="note" hidden>C++ uses the colon (:).</p></div><div class="mcq"><p><b>4.</b> Main advantage of inheritance?</p><button class="opt" data-ok="1">a. Reduces redundancy</button><button class="opt" data-ok="0">b. Slows execution</button><button class="opt" data-ok="0">c. Increases complexity</button><button class="opt" data-ok="0">d. Removes encapsulation</button></div><div class="mcq"><p><b>5.</b> What is hybrid inheritance?</p><button class="opt" data-ok="1">a. Combination of different types</button><button class="opt" data-ok="0">b. Only single inheritance</button><button class="opt" data-ok="0">c. Inheritance without base</button><button class="opt" data-ok="0">d. A class without methods</button></div><div class="mcq"><p><b>6.</b> Which model represents a parent-child relationship?</p><button class="opt" data-ok="0">a. Multiple</button><button class="opt" data-ok="1">b. Hierarchical</button><button class="opt" data-ok="0">c. Multilevel</button><button class="opt" data-ok="0">d. Hybrid</button><p class="note" hidden>Every type has parent and child; hierarchical is the expected answer.</p></div><div class="mcq"><p><b>7.</b> What resolves ambiguity in multiple inheritance paths?</p><button class="opt" data-ok="0">a. this pointer</button><button class="opt" data-ok="1">b. Virtual base class</button><button class="opt" data-ok="0">c. Resolution operator</button><button class="opt" data-ok="0">d. Object slicing</button><p class="note" hidden>The scope operator :: also resolves it.</p></div><div class="mcq"><p><b>8.</b> How many base classes can a derived class have?</p><button class="opt" data-ok="0">a. Only one</button><button class="opt" data-ok="0">b. Only two</button><button class="opt" data-ok="1">c. Any number</button><button class="opt" data-ok="0">d. None</button></div><div class="mcq"><p><b>9.</b> How many base classes in hierarchical inheritance?</p><button class="opt" data-ok="1">a. One</button><button class="opt" data-ok="0">b. Two</button><button class="opt" data-ok="0">c. Three</button><button class="opt" data-ok="0">d. Unlimited</button></div><div class="mcq"><p><b>10.</b> Two base classes have the same function name. What happens when you call it?</p><button class="opt" data-ok="0">a. Compiles fine</button><button class="opt" data-ok="1">b. Ambiguity error</button><button class="opt" data-ok="0">c. Overloading</button><button class="opt" data-ok="0">d. Function is deleted</button></div></div></details><details><summary>Unit 6: textbook MCQs (10)</summary><div><div class="mcq"><p><b>1.</b> What is polymorphism?</p><button class="opt" data-ok="0">a. Classes with same variables</button><button class="opt" data-ok="1">b. Functions or operators working in different ways</button><button class="opt" data-ok="0">c. A variable declaration</button><button class="opt" data-ok="0">d. Data encryption</button></div><div class="mcq"><p><b>2.</b> Which is compile-time polymorphism?</p><button class="opt" data-ok="1">a. Function overloading</button><button class="opt" data-ok="0">b. Function overriding</button><button class="opt" data-ok="0">c. Virtual functions</button><button class="opt" data-ok="0">d. Dynamic binding</button></div><div class="mcq"><p><b>3.</b> Which keyword gives runtime polymorphism?</p><button class="opt" data-ok="0">a. overload</button><button class="opt" data-ok="0">b. friend</button><button class="opt" data-ok="1">c. virtual</button><button class="opt" data-ok="0">d. static</button></div><div class="mcq"><p><b>4.</b> Which is NOT a type of polymorphism?</p><button class="opt" data-ok="0">a. Compile-time</button><button class="opt" data-ok="0">b. Run-time</button><button class="opt" data-ok="1">c. Data polymorphism</button><button class="opt" data-ok="0">d. Operator overloading</button></div><div class="mcq"><p><b>5.</b> Operator overloading allows</p><button class="opt" data-ok="0">a. Creating new operators</button><button class="opt" data-ok="0">b. Changing precedence</button><button class="opt" data-ok="1">c. New functionality for existing operators</button><button class="opt" data-ok="0">d. New operator types</button></div><div class="mcq"><p><b>6.</b> Function overloading is an example of</p><button class="opt" data-ok="1">a. Compile-time polymorphism</button><button class="opt" data-ok="0">b. Run-time polymorphism</button><button class="opt" data-ok="0">c. Data abstraction</button><button class="opt" data-ok="0">d. Encapsulation</button></div><div class="mcq"><p><b>7.</b> Which is true about virtual functions?</p><button class="opt" data-ok="0">a. Cannot be overridden</button><button class="opt" data-ok="0">b. Must be defined in derived class</button><button class="opt" data-ok="1">c. Enable runtime polymorphism</button><button class="opt" data-ok="0">d. Must return int</button></div><div class="mcq"><p><b>8.</b> A base pointer to a Derived object calls virtual show(). Output?</p><button class="opt" data-ok="0">a. Base class</button><button class="opt" data-ok="1">b. Derived class</button><button class="opt" data-ok="0">c. Error</button><button class="opt" data-ok="0">d. No output</button></div><div class="mcq"><p><b>9.</b> If a virtual function is not overridden</p><button class="opt" data-ok="0">a. Compile error</button><button class="opt" data-ok="1">b. Base version is used</button><button class="opt" data-ok="0">c. Derived version is called</button><button class="opt" data-ok="0">d. Segmentation fault</button></div><div class="mcq"><p><b>10.</b> Which cannot be overloaded?</p><button class="opt" data-ok="0">a. +</button><button class="opt" data-ok="0">b. =</button><button class="opt" data-ok="1">c. ::</button><button class="opt" data-ok="0">d. &lt;&lt;</button></div></div></details><h3>Long answers: how to write them</h3><details><summary>Unit 1: Explain linear and non-linear data structures with examples.</summary><div><ol><li>Define data structure.</li><li>Linear: sequential arrangement. Explain array, linked list, stack (LIFO) and queue (FIFO).</li><li>Non-linear: hierarchical or network arrangement. Explain tree and graph.</li><li>Draw one diagram for each and add a comparison table.</li></ol></div></details><details><summary>Unit 2: Explain the features of OOP with examples.</summary><div><ol><li>Define OOP.</li><li>Write a short paragraph each on class, object, encapsulation, abstraction, inheritance, polymorphism.</li><li>Give a real-life example for each (Car is a class, your car is an object).</li></ol><figure><figcaption><span>Class and objects</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Car {
+public:
+    string brand;
+    int year;
+    void show() {
+        cout &lt;&lt; brand &lt;&lt; &quot; &quot; &lt;&lt; year &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Car c1, c2;
+    c1.brand = &quot;Toyota&quot;;  c1.year = 2020;
+    c2.brand = &quot;Honda&quot;;   c2.year = 2022;
+    c1.show();
+    c2.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Toyota 2020
+Honda 2022</pre></div></figure></div></details><details><summary>Unit 3: Explain the types of constructors with a program.</summary><div><ol><li>Define constructor and its features.</li><li>Explain default, parameterised and copy constructors.</li><li>Write the program and its output.</li></ol><figure><figcaption><span>Default, parameterised and copy constructors</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Person {
+    string name;
+    int age;
+public:
+    Person() { name = &quot;Student&quot;; age = 15; }
+    Person(string n, int a) { name = n; age = a; }
+    Person(const Person &amp;p) { name = p.name; age = p.age; }
+    void show() { cout &lt;&lt; name &lt;&lt; &quot; &quot; &lt;&lt; age &lt;&lt; endl; }
+};
+
+int main() {
+    Person p1;
+    Person p2(&quot;Sita&quot;, 16);
+    Person p3(p2);
+    p1.show();
+    p2.show();
+    p3.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Student 15
+Sita 16
+Sita 16</pre></div></figure></div></details><details><summary>Unit 4: Write a program to demonstrate abstraction using a bank account.</summary><div><ol><li>Keep data private.</li><li>Provide public deposit, withdraw and show functions.</li><li>Explain what is hidden from the user.</li></ol><figure><figcaption><span>Bank account (abstraction + encapsulation)</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Account {
+    int number;
+    string holder;
+    double balance;
+public:
+    Account(int n, string h, double b) { number = n; holder = h; balance = b; }
+    void deposit(double amt) {
+        if (amt &gt; 0) balance += amt;
+    }
+    void withdraw(double amt) {
+        if (amt &gt; 0 &amp;&amp; amt &lt;= balance) balance -= amt;
+        else cout &lt;&lt; &quot;Insufficient balance or invalid amount&quot; &lt;&lt; endl;
+    }
+    void show() {
+        cout &lt;&lt; number &lt;&lt; &quot; &quot; &lt;&lt; holder &lt;&lt; &quot; Rs. &quot; &lt;&lt; balance &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Account a(101, &quot;Hari&quot;, 5000);
+    a.deposit(1500);
+    a.withdraw(10000);
+    a.withdraw(2000);
+    a.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Insufficient balance or invalid amount
+101 Hari Rs. 4500</pre></div></figure></div></details><details><summary>Unit 5: Explain the types of inheritance with diagrams.</summary><div><ol><li>Define inheritance.</li><li>Draw all five types.</li><li>Explain each in two lines and write the syntax.</li><li>Add one complete program.</li></ol><figure><figcaption><span>Multilevel inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void showA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B : public A {
+public:
+    void showB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+class C : public B {
+public:
+    void showC() { cout &lt;&lt; &quot;Class C&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    C obj;
+    obj.showA();
+    obj.showB();
+    obj.showC();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class B
+Class C</pre></div></figure></div></details><details><summary>Unit 6: Explain function overriding and virtual functions with a program.</summary><div><ol><li>Define overriding.</li><li>Explain why virtual is needed with a base pointer.</li><li>Write the program, output and rules.</li></ol><figure><figcaption><span>Virtual function</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Base {
+public:
+    virtual void show() { cout &lt;&lt; &quot;Base&quot;; }
+};
+class Derived : public Base {
+public:
+    void show() { cout &lt;&lt; &quot;Derived&quot;; }
+};
+
+int main() {
+    Derived d;
+    Base *p = &amp;d;
+    p-&gt;show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Derived</pre></div></figure></div></details><h3>Solved programs</h3><h4>Unit 2: Control statements</h4><details><summary>Check even or odd until 0 is entered</summary><div><figure><figcaption><span>Check even or odd until 0 is entered</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    do {
+        cin &gt;&gt; n;
+        if (n != 0)
+            cout &lt;&lt; n &lt;&lt; (n % 2 == 0 ? &quot; is even&quot; : &quot; is odd&quot;) &lt;&lt; endl;
+    } while (n != 0);
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>4 7 0</pre></div><div class="io"><b>Output</b><pre>4 is even
+7 is odd</pre></div></figure></div></details><details><summary>Leap year</summary><div><figure><figcaption><span>Leap year</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int y;
+    cin &gt;&gt; y;
+    if ((y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0)
+        cout &lt;&lt; y &lt;&lt; &quot; is a leap year&quot;;
+    else
+        cout &lt;&lt; y &lt;&lt; &quot; is not a leap year&quot;;
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>2024</pre></div><div class="io"><b>Output</b><pre>2024 is a leap year</pre></div></figure></div></details><details><summary>Grade from marks</summary><div><figure><figcaption><span>Grade from marks</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int m;
+    cin &gt;&gt; m;
+    if (m &lt; 0 || m &gt; 100) cout &lt;&lt; &quot;Invalid&quot;;
+    else if (m &gt;= 90) cout &lt;&lt; &quot;A+&quot;;
+    else if (m &gt;= 80) cout &lt;&lt; &quot;A&quot;;
+    else if (m &gt;= 70) cout &lt;&lt; &quot;B+&quot;;
+    else if (m &gt;= 60) cout &lt;&lt; &quot;B&quot;;
+    else if (m &gt;= 50) cout &lt;&lt; &quot;C+&quot;;
+    else if (m &gt;= 40) cout &lt;&lt; &quot;C&quot;;
+    else if (m &gt;= 35) cout &lt;&lt; &quot;D&quot;;
+    else cout &lt;&lt; &quot;NG&quot;;
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>76</pre></div><div class="io"><b>Output</b><pre>B+</pre></div></figure></div></details><details><summary>Letter grade to GPA using switch</summary><div><figure><figcaption><span>Letter grade to GPA using switch</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char g;
+    cin &gt;&gt; g;
+    switch (g) {
+        case &#x27;A&#x27;: cout &lt;&lt; 3.6; break;
+        case &#x27;B&#x27;: cout &lt;&lt; 2.8; break;
+        case &#x27;C&#x27;: cout &lt;&lt; 2.0; break;
+        case &#x27;D&#x27;: cout &lt;&lt; 1.6; break;
+        default:  cout &lt;&lt; &quot;Invalid grade&quot;;
+    }
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>B</pre></div><div class="io"><b>Output</b><pre>2.8</pre></div></figure></div></details><details><summary>Largest of three numbers</summary><div><figure><figcaption><span>Largest of three numbers</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    if (a &gt;= b) {
+        if (a &gt;= c) cout &lt;&lt; &quot;Largest = &quot; &lt;&lt; a;
+        else        cout &lt;&lt; &quot;Largest = &quot; &lt;&lt; c;
+    } else {
+        if (b &gt;= c) cout &lt;&lt; &quot;Largest = &quot; &lt;&lt; b;
+        else        cout &lt;&lt; &quot;Largest = &quot; &lt;&lt; c;
+    }
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>12 45 30</pre></div><div class="io"><b>Output</b><pre>Largest = 45</pre></div></figure></div></details><details><summary>Vowel or consonant</summary><div><figure><figcaption><span>Vowel or consonant</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char ch;
+    cin &gt;&gt; ch;
+    switch (ch) {
+        case &#x27;a&#x27;: case &#x27;e&#x27;: case &#x27;i&#x27;: case &#x27;o&#x27;: case &#x27;u&#x27;:
+        case &#x27;A&#x27;: case &#x27;E&#x27;: case &#x27;I&#x27;: case &#x27;O&#x27;: case &#x27;U&#x27;:
+            cout &lt;&lt; &quot;Vowel&quot;;
+            break;
+        default:
+            cout &lt;&lt; &quot;Consonant&quot;;   // assumes a letter was entered
+    }
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>e</pre></div><div class="io"><b>Output</b><pre>Vowel</pre></div></figure></div></details><h4>Unit 3: Classes</h4><details><summary>Circle class</summary><div><figure><figcaption><span>Circle class</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Circle {
+    double radius, diameter, circumference;
+public:
+    Circle(double r) { radius = r; }
+    void calculateDiameter()      { diameter = 2 * radius; }
+    void calculateCircumference() { circumference = 2 * 3.14 * radius; }
+    void show() {
+        cout &lt;&lt; &quot;Radius: &quot; &lt;&lt; radius &lt;&lt; endl;
+        cout &lt;&lt; &quot;Diameter: &quot; &lt;&lt; diameter &lt;&lt; endl;
+        cout &lt;&lt; &quot;Circumference: &quot; &lt;&lt; circumference &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Circle c(7);
+    c.calculateDiameter();
+    c.calculateCircumference();
+    c.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Radius: 7
+Diameter: 14
+Circumference: 43.96</pre></div></figure></div></details><details><summary>Student total of three subjects</summary><div><figure><figcaption><span>Student total of three subjects</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Student {
+    int roll, m1, m2, m3;
+public:
+    void input() { cin &gt;&gt; roll &gt;&gt; m1 &gt;&gt; m2 &gt;&gt; m3; }
+    int total()  { return m1 + m2 + m3; }
+    void show()  { cout &lt;&lt; &quot;Roll &quot; &lt;&lt; roll &lt;&lt; &quot;, Total &quot; &lt;&lt; total(); }
+};
+
+int main() {
+    Student s;
+    s.input();
+    s.show();
+    return 0;
+}</code></pre><div class="io"><b>Input</b><pre>5 78 82 90</pre></div><div class="io"><b>Output</b><pre>Roll 5, Total 250</pre></div></figure></div></details><details><summary>Default, parameterised and copy constructors</summary><div><figure><figcaption><span>Default, parameterised and copy constructors</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Person {
+    string name;
+    int age;
+public:
+    Person() { name = &quot;Student&quot;; age = 15; }
+    Person(string n, int a) { name = n; age = a; }
+    Person(const Person &amp;p) { name = p.name; age = p.age; }
+    void show() { cout &lt;&lt; name &lt;&lt; &quot; &quot; &lt;&lt; age &lt;&lt; endl; }
+};
+
+int main() {
+    Person p1;
+    Person p2(&quot;Sita&quot;, 16);
+    Person p3(p2);
+    p1.show();
+    p2.show();
+    p3.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Student 15
+Sita 16
+Sita 16</pre></div></figure></div></details><details><summary>Constructor and destructor</summary><div><figure><figcaption><span>Constructor and destructor</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Demo {
+public:
+    Demo()  { cout &lt;&lt; &quot;Constructor called&quot; &lt;&lt; endl; }
+    ~Demo() { cout &lt;&lt; &quot;Destructor called&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    Demo d;
+    cout &lt;&lt; &quot;Inside main&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Constructor called
+Inside main
+Destructor called</pre></div></figure></div></details><h4>Unit 4: Abstraction and encapsulation</h4><details><summary>Bank account (abstraction + encapsulation)</summary><div><figure><figcaption><span>Bank account (abstraction + encapsulation)</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Account {
+    int number;
+    string holder;
+    double balance;
+public:
+    Account(int n, string h, double b) { number = n; holder = h; balance = b; }
+    void deposit(double amt) {
+        if (amt &gt; 0) balance += amt;
+    }
+    void withdraw(double amt) {
+        if (amt &gt; 0 &amp;&amp; amt &lt;= balance) balance -= amt;
+        else cout &lt;&lt; &quot;Insufficient balance or invalid amount&quot; &lt;&lt; endl;
+    }
+    void show() {
+        cout &lt;&lt; number &lt;&lt; &quot; &quot; &lt;&lt; holder &lt;&lt; &quot; Rs. &quot; &lt;&lt; balance &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Account a(101, &quot;Hari&quot;, 5000);
+    a.deposit(1500);
+    a.withdraw(10000);
+    a.withdraw(2000);
+    a.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Insufficient balance or invalid amount
+101 Hari Rs. 4500</pre></div></figure></div></details><details><summary>Encapsulation with getter and setter</summary><div><figure><figcaption><span>Encapsulation with getter and setter</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Student {
+private:
+    int marks = 0;
+public:
+    void setMarks(int m) {
+        if (m &gt;= 0 &amp;&amp; m &lt;= 100)
+            marks = m;
+        else
+            cout &lt;&lt; &quot;Invalid marks&quot; &lt;&lt; endl;
+    }
+    int getMarks() { return marks; }
+};
+
+int main() {
+    Student s;
+    s.setMarks(85);
+    s.setMarks(150);
+    cout &lt;&lt; &quot;Marks = &quot; &lt;&lt; s.getMarks();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Invalid marks
+Marks = 85</pre></div></figure></div></details><details><summary>Abstraction using a header file</summary><div><figure><figcaption><span>Abstraction using a header file</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;cmath&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Square root: &quot; &lt;&lt; sqrt(81.0) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Power: &quot; &lt;&lt; pow(2.0, 5) &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Square root: 9
+Power: 32</pre></div></figure></div></details><h4>Unit 5: Inheritance</h4><details><summary>Single inheritance</summary><div><figure><figcaption><span>Single inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void showA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B : public A {
+public:
+    void showB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    B obj;
+    obj.showA();
+    obj.showB();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class B</pre></div></figure></div></details><details><summary>Multilevel inheritance</summary><div><figure><figcaption><span>Multilevel inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void showA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B : public A {
+public:
+    void showB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+class C : public B {
+public:
+    void showC() { cout &lt;&lt; &quot;Class C&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    C obj;
+    obj.showA();
+    obj.showB();
+    obj.showC();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class B
+Class C</pre></div></figure></div></details><details><summary>Multiple inheritance</summary><div><figure><figcaption><span>Multiple inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void showA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B {
+public:
+    void showB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+class C : public A, public B {
+public:
+    void showC() { cout &lt;&lt; &quot;Class C&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    C obj;
+    obj.showA();
+    obj.showB();
+    obj.showC();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class B
+Class C</pre></div></figure></div></details><details><summary>Hierarchical inheritance</summary><div><figure><figcaption><span>Hierarchical inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void showA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B : public A {
+public:
+    void showB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+class C : public A {
+public:
+    void showC() { cout &lt;&lt; &quot;Class C&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    B b;
+    C c;
+    b.showA();
+    b.showB();
+    c.showA();
+    c.showC();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class B
+Class A
+Class C</pre></div></figure></div></details><details><summary>Hybrid inheritance</summary><div><figure><figcaption><span>Hybrid inheritance</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void displayA() { cout &lt;&lt; &quot;Class A&quot; &lt;&lt; endl; }
+};
+
+class B : public A {
+public:
+    void displayB() { cout &lt;&lt; &quot;Class B&quot; &lt;&lt; endl; }
+};
+
+class C : public A {
+public:
+    void displayC() { cout &lt;&lt; &quot;Class C&quot; &lt;&lt; endl; }
+};
+
+class D : public B, public C {
+public:
+    void displayD() { cout &lt;&lt; &quot;Class D&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    D d;
+    d.B::displayA();
+    d.C::displayA();
+    d.displayB();
+    d.displayC();
+    d.displayD();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Class A
+Class A
+Class B
+Class C
+Class D</pre></div></figure></div></details><h4>Unit 6: Polymorphism</h4><details><summary>Function overloading</summary><div><figure><figcaption><span>Function overloading</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Area {
+public:
+    int area(int s)           { return s * s; }          // square
+    int area(int l, int b)    { return l * b; }          // rectangle
+    double area(double r)     { return 3.14 * r * r; }   // circle
+};
+
+int main() {
+    Area a;
+    cout &lt;&lt; a.area(4) &lt;&lt; endl;
+    cout &lt;&lt; a.area(5, 3) &lt;&lt; endl;
+    cout &lt;&lt; a.area(2.0) &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>16
+15
+12.56</pre></div></figure></div></details><details><summary>Overloading ++ and --</summary><div><figure><figcaption><span>Overloading ++ and --</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Counter {
+    int n;
+public:
+    Counter(int x) { n = x; }
+    void operator++() { ++n; }
+    void operator--() { --n; }
+    void show() { cout &lt;&lt; n &lt;&lt; endl; }
+};
+
+int main() {
+    Counter c(5);
+    ++c;  c.show();
+    --c;  c.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>6
+5</pre></div></figure></div></details><details><summary>Overloading + and -</summary><div><figure><figcaption><span>Overloading + and -</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Number {
+    int v;
+public:
+    Number(int x = 0) { v = x; }
+    Number operator+(const Number &amp;o) { return Number(v + o.v); }
+    Number operator-(const Number &amp;o) { return Number(v - o.v); }
+    void show() { cout &lt;&lt; v &lt;&lt; endl; }
+};
+
+int main() {
+    Number a(10), b(4);
+    (a + b).show();
+    (a - b).show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>14
+6</pre></div></figure></div></details><details><summary>Function overriding</summary><div><figure><figcaption><span>Function overriding</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Base {
+public:
+    void show() { cout &lt;&lt; &quot;Base&quot; &lt;&lt; endl; }
+};
+class Derived : public Base {
+public:
+    void show() { cout &lt;&lt; &quot;Derived&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    Base b;
+    Derived d;
+    b.show();
+    d.show();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Base
+Derived</pre></div></figure></div></details><details><summary>Abstract class</summary><div><figure><figcaption><span>Abstract class</span><button class="copy">Copy</button></figcaption><pre><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {
+public:
+    virtual void draw() = 0;      // pure virtual
+};
+class Circle : public Shape {
+public:
+    void draw() { cout &lt;&lt; &quot;Drawing circle&quot; &lt;&lt; endl; }
+};
+class Square : public Shape {
+public:
+    void draw() { cout &lt;&lt; &quot;Drawing square&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    Circle c;
+    Square s;
+    Shape *list[2] = {&amp;c, &amp;s};
+    for (int i = 0; i &lt; 2; i++)
+        list[i]-&gt;draw();
+    return 0;
+}</code></pre><div class="io"><b>Output</b><pre>Drawing circle
+Drawing square</pre></div></figure></div></details></section><section id="practice"><h2>Practice</h2><p>Try each one on paper before opening the answer.</p><h3>Output and error questions</h3><details><summary>1. Predict the output.<pre><code class="cpp">for (int i = 1; i &lt;= 6; i += 2)
+    cout &lt;&lt; i * i &lt;&lt; &quot; &quot;;</code></pre></summary><div>1 9 25</div></details><details><summary>2. Predict the output.<pre><code class="cpp">int x = 5;
+do { cout &lt;&lt; x &lt;&lt; &quot; &quot;; x--; } while (x &gt; 5);</code></pre></summary><div>5 (a do-while body runs once before the test)</div></details><details><summary>3. Predict the output.<pre><code class="cpp">int n = 2;
+switch (n) {
+    case 1: cout &lt;&lt; &quot;A&quot;;
+    case 2: cout &lt;&lt; &quot;B&quot;;
+    case 3: cout &lt;&lt; &quot;C&quot;; break;
+    default: cout &lt;&lt; &quot;D&quot;;
+}</code></pre></summary><div>BC (no break after case 2, so it falls through)</div></details><details><summary>4. Find the error.<pre><code class="cpp">class A {
+    int x;
+};
+int main() { A a; a.x = 5; }</code></pre></summary><div>x is private by default. Make it public or add a setter.</div></details><details><summary>5. Find the error.<pre><code class="cpp">class B {
+public:
+    void B() { }
+};</code></pre></summary><div>A constructor cannot have a return type. Write B() { }.</div></details><details><summary>6. Find the error.<pre><code class="cpp">class S {
+public:
+    virtual void f() = 0;
+};
+int main() { S obj; }</code></pre></summary><div>S is abstract, so no object can be created from it.</div></details><h3>Write the program</h3><details><summary>1. Reverse a string using a stack idea.</summary><div><b>Hint:</b> Push each character into an array, then pop from the top and print.</div></details><details><summary>2. Create a Rectangle class that reads length and breadth and prints area and perimeter.</summary><div><b>Hint:</b> Private length, breadth; set(), area() = l*b, perimeter() = 2*(l+b).</div></details><details><summary>3. Create an Employee class with private name and salary, using setters and getters.</summary><div><b>Hint:</b> Validate salary &gt;= 0 inside the setter.</div></details><details><summary>4. Create Person → Student inheritance and display name and roll number.</summary><div><b>Hint:</b> class Student : public Person, call both show functions.</div></details><details><summary>5. Overload a function volume() for cube and cuboid.</summary><div><b>Hint:</b> volume(int s) returns s*s*s; volume(int l,int b,int h) returns l*b*h.</div></details></section><section id="paper"><h2>Model question paper</h2><p>50 marks · 2 hours. This is a practice paper made from the specification grid, not an official SEE paper.</p><h3>Group A: Multiple choice (9 × 1)</h3><div class="mcq"><p><b>1.</b> What is the primary goal of a data structure?</p><button class="opt" data-ok="1">a. To manage data efficiently</button><button class="opt" data-ok="0">b. To write clean code</button><button class="opt" data-ok="0">c. To debug programs</button><button class="opt" data-ok="0">d. To use less memory</button></div><div class="mcq"><p><b>2.</b> Which is a non-linear data structure?</p><button class="opt" data-ok="0">a. Stack</button><button class="opt" data-ok="0">b. Queue</button><button class="opt" data-ok="1">c. Graph</button><button class="opt" data-ok="0">d. Array</button></div><div class="mcq"><p><b>3.</b> A graph is a collection of</p><button class="opt" data-ok="1">a. Nodes and edges</button><button class="opt" data-ok="0">b. Vertices and arrays</button><button class="opt" data-ok="0">c. Trees and cycles</button><button class="opt" data-ok="0">d. Linked lists and arrays</button></div><div class="mcq"><p><b>4.</b> Which uses FIFO?</p><button class="opt" data-ok="0">a. Stack</button><button class="opt" data-ok="1">b. Queue</button><button class="opt" data-ok="0">c. Tree</button><button class="opt" data-ok="0">d. Linked list</button></div><div class="mcq"><p><b>5.</b> The ability to take many forms is called</p><button class="opt" data-ok="0">a. Object</button><button class="opt" data-ok="0">b. Class</button><button class="opt" data-ok="1">c. Polymorphism</button><button class="opt" data-ok="0">d. Inheritance</button></div><div class="mcq"><p><b>6.</b> Which type represents true or false?</p><button class="opt" data-ok="0">a. Float</button><button class="opt" data-ok="0">b. Double</button><button class="opt" data-ok="0">c. Integer</button><button class="opt" data-ok="1">d. Boolean</button></div><div class="mcq"><p><b>7.</b> How is encapsulation achieved?</p><button class="opt" data-ok="1">a. Getter and setter methods</button><button class="opt" data-ok="0">b. Friend functions</button><button class="opt" data-ok="0">c. Only public variables</button><button class="opt" data-ok="0">d. Global variables</button></div><div class="mcq"><p><b>8.</b> Which inheritance has multiple base classes?</p><button class="opt" data-ok="0">a. Single</button><button class="opt" data-ok="0">b. Multilevel</button><button class="opt" data-ok="1">c. Multiple</button><button class="opt" data-ok="0">d. Hybrid</button></div><div class="mcq"><p><b>9.</b> Which keyword gives runtime polymorphism?</p><button class="opt" data-ok="0">a. overload</button><button class="opt" data-ok="0">b. friend</button><button class="opt" data-ok="1">c. virtual</button><button class="opt" data-ok="0">d. static</button></div><h3>Group B: Short answer (5 × 5)</h3><details><summary>10. Differentiate between static and dynamic data structures with examples. <em>[5]</em></summary><div>Static: fixed size, memory at compile time (array). Dynamic: size changes, memory at run time (linked list).</div></details><details><summary>11. Explain any five operations performed on data structures. <em>[5]</em></summary><div>Traversal, searching, insertion, deletion, sorting: define each and give an example.</div></details><details><summary>12. Write a program to check whether a number is even or odd. <em>[5]</em></summary><div>Read n; if (n % 2 == 0) print Even, else print Odd.</div></details><details><summary>13. What is encapsulation? Show it with a short program. <em>[5]</em></summary><div>Definition, private data, setter and getter (see Unit 4).</div></details><details><summary>14. What is function overloading? Give an example. <em>[5]</em></summary><div>Same name with different parameters (see Unit 6).</div></details><h3>Group C: Long answer (2 × 8)</h3><details><summary>15. Explain stack and queue with their operations, diagrams and applications. <em>[8]</em></summary><div>2 marks definitions, 2 operations, 2 diagrams, 2 applications.</div></details><details><summary>16. What is inheritance? Explain multiple inheritance with a program. <em>[8]</em></summary><div>2 marks definition, 2 syntax and diagram, 4 program and output (see Unit 5).</div></details></section><p id="none" class="hide">No topic matches your search.</p></main></div>
+<script>
+const $=(s,e=document)=>[...e.querySelectorAll(s)];
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const root=document.documentElement;
+root.dataset.theme=store.get('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+theme.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';store.set('theme',root.dataset.theme)};
+const nav=document.querySelector('nav');
+menu.onclick=()=>nav.classList.toggle('open');
+nav.onclick=()=>nav.classList.remove('open');
+$('code.cpp').forEach(c=>{c.dataset.raw=c.textContent;c.innerHTML=c.innerHTML.replace(/(\/\/.*)|(&quot;.*?&quot;|"[^"\n]*"|'[^'\n]*'|&#x27;.*?&#x27;)|^(#include.*)|\b(int|char|float|double|bool|void|string|class|public|private|protected|virtual|if|else|for|while|do|switch|case|default|break|continue|return|using|namespace|const|operator|true|false)\b|(&#?\w+;)|\b(\d+(?:\.\d+)?)\b/gm,(m,cm,st,pp,kw,ent,nu)=>ent?m:`<span class="${cm?'cm':st?'st':pp?'pp':kw?'kw':'nu'}">${m}</span>`)});
+$('.copy').forEach(b=>b.onclick=()=>{const t=b.closest('figure').querySelector('code').dataset.raw;navigator.clipboard.writeText(t).then(()=>b.textContent='Copied',()=>b.textContent='Select and copy');setTimeout(()=>b.textContent='Copy',1500)});
+let right=0,tried=0;
+$('.opt').forEach(b=>b.onclick=()=>{const m=b.closest('.mcq');if(m.dataset.done)return;m.dataset.done=1;const ok=b.dataset.ok==='1';if(!ok)b.classList.add('wrong');m.querySelector('[data-ok="1"]').classList.add('right');const n=m.querySelector('.note');if(n)n.hidden=false;if(m.closest('#solutions')){tried++;right+=ok;score.textContent=right+' / '+tried}});
+$('[data-u]').forEach(c=>{const k='done'+c.dataset.u;c.checked=store.get(k)==='1';c.onchange=()=>store.set(k,c.checked?'1':'0')});
+q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0;$('main section').forEach(s=>{const hit=!v||s.textContent.toLowerCase().includes(v);s.classList.toggle('hide',!hit);n+=hit});none.classList.toggle('hide',n>0)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('a',nav).forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});
+$('main section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
